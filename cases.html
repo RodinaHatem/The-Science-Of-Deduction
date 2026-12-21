@@ -6,90 +6,208 @@
   <title>Cases | Archive</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    
     body {
-      background-color: #111317;
-      background-image: radial-gradient(circle at 50% 0%, #1c2026 0%, #0d0f12 85%);
-      color: #d0d5dd;
+      background-color: #05070a;
+      background-image: radial-gradient(circle at 50% 0%, #0f1c2e 0%, #070b12 45%, #030407 100%);
+      color: #d0d7de;
       font-family: 'Georgia', 'Times New Roman', serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
+
+    .site-header {
+      background-color: rgba(6, 10, 16, 0.92);
+      border-bottom: 1px solid #1a2639;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(6px);
+    }
+
+    .site-title-bar {
+      text-align: center;
+      padding: 22px 20px 12px 20px;
+    }
+
+    .site-title-bar a {
+      text-decoration: none;
+      color: #f0f4f8;
+      font-size: 24px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      font-weight: normal;
+    }
+
+    .site-subtitle {
+      font-size: 11px;
+      color: #647896;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
     .top-navbar {
-      display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 24px;
-      background-color: rgba(15, 17, 21, 0.95); padding: 18px 20px; border-bottom: 1px solid #262a33;
-      position: sticky; top: 0; z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 12px 20px 16px 20px;
     }
+
     .nav-btn {
-      text-decoration: none; color: #98a2b3; font-size: 13px; letter-spacing: 1.5px;
-      text-transform: uppercase; padding: 8px 12px; border-bottom: 2px solid transparent; transition: 0.25s;
+      text-decoration: none;
+      color: #8b9bb4;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.25s ease, border-color 0.25s ease;
     }
-    .nav-btn:hover { color: #ffffff; border-bottom: 2px solid #667085; }
-    .nav-btn.active { color: #ffffff; border-bottom: 2px solid #d0d5dd; }
-    .main-container { max-width: 820px; margin: 70px auto; padding: 0 24px; flex: 1; width: 100%; }
-    .page-header { border-left: 2px solid #475467; padding-left: 20px; margin-bottom: 45px; }
-    .page-header h1 { font-size: 28px; font-weight: normal; color: #f2f4f7; margin-bottom: 8px; }
-    .page-header p { font-size: 15px; color: #98a2b3; line-height: 1.6; }
-    .case-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-    .case-table th {
-      text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px;
-      color: #667085; padding: 12px 16px; border-bottom: 1px solid #262a33; font-weight: normal;
+
+    .nav-btn:hover {
+      color: #ffffff;
+      border-bottom: 2px solid #4a6b94;
     }
-    .case-table td { padding: 18px 16px; border-bottom: 1px solid #1d2026; font-size: 15px; color: #d0d5dd; }
-    .case-table tr:hover { background-color: rgba(255, 255, 255, 0.02); }
+
+    .nav-btn.active {
+      color: #ffffff;
+      border-bottom: 2px solid #8ab4f8;
+    }
+
+    .main-container {
+      max-width: 820px;
+      margin: 70px auto;
+      padding: 0 24px;
+      flex: 1;
+      width: 100%;
+    }
+
+    .page-header {
+      border-left: 2px solid #2b4466;
+      padding-left: 20px;
+      margin-bottom: 45px;
+    }
+
+    .page-header h1 {
+      font-size: 28px;
+      font-weight: normal;
+      color: #f0f4f8;
+      margin-bottom: 8px;
+    }
+
+    .page-header p {
+      font-size: 15px;
+      color: #9fb0c7;
+      line-height: 1.6;
+    }
+
+    details.case-file {
+      background-color: rgba(11, 17, 28, 0.85);
+      border: 1px solid #1a2639;
+      margin-bottom: 18px;
+      transition: border-color 0.25s ease;
+    }
+
+    details.case-file[open] {
+      border-color: #2b4466;
+    }
+
+    summary.case-summary {
+      list-style: none;
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    summary.case-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .case-title-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .case-id {
+      font-size: 13px;
+      color: #647896;
+      letter-spacing: 1px;
+    }
+
+    .case-name {
+      font-size: 17px;
+      color: #f0f4f8;
+    }
+
     .status-badge {
-      font-size: 11px; padding: 4px 8px; border: 1px solid #344054; color: #98a2b3;
-      text-transform: uppercase; letter-spacing: 1px;
+      font-size: 11px;
+      padding: 4px 10px;
+      border: 1px solid #2b4466;
+      color: #8ab4f8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      white-space: nowrap;
     }
-    footer { text-align: center; padding: 24px; font-size: 12px; color: #667085; border-top: 1px solid #1d2026; }
+
+    .case-details-body {
+      padding: 0 24px 24px 24px;
+      border-top: 1px solid #152030;
+      margin-top: 4px;
+      padding-top: 18px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #9fb0c7;
+    }
+
+    .case-details-body p {
+      margin-bottom: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: #526480;
+      border-top: 1px solid #111a26;
+    }
   </style>
 </head>
 <body>
 
-  <nav class="top-navbar">
-    <a href="index.html" class="nav-btn">Home</a>
-    <a href="researches.html" class="nav-btn">My Researches</a>
-    <a href="cases.html" class="nav-btn active">Cases</a>
-    <a href="forum.html" class="nav-btn">Forum</a>
-    <a href="hidden.html" class="nav-btn">Hidden Messages</a>
-    <a href="mailto:your-email@example.com" class="nav-btn">Contact Me</a>
-  </nav>
+  <header class="site-header">
+    <div class="site-title-bar">
+      <a href="index.html">The Science of Deduction</a>
+      
+
+    <nav class="top-navbar">
+      <a href="index.html" class="nav-btn">Home</a>
+      <a href="researches.html" class="nav-btn">My Researches</a>
+      <a href="cases.html" class="nav-btn active">Cases</a>
+      <a href="forum.html" class="nav-btn">Forum</a>
+      <a href="hidden.html" class="nav-btn">Hidden Messages</a>
+      <a href="mailto: rodinahatem07@gmail.com" class="nav-btn">Contact Me</a>
+    </nav>
+  </header>
 
   <main class="main-container">
     <div class="page-header">
       <h1>Case Files</h1>
-      <p>Active and Closed cases.</p>
+      <p>Click the case to see all the details.</p>
     </div>
 
-    <table class="case-table">
-      <thead>
-        <tr>
-          <th>File ID</th>
-          <th>Subject / Title</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>#104-A</td>
-          <td>The Kensington Ledger Discrepancy</td>
-          <td><span class="status-badge">Closed</span></td>
-        </tr>
-        <tr>
-          <td>#109-C</td>
-          <td>Unexplained Signal Interception at North Pier</td>
-          <td><span class="status-badge">Active</span></td>
-        </tr>
-        <tr>
-          <td>#112-B</td>
-          <td>Missing Archival Records — East Wing</td>
-          <td><span class="status-badge">Under Review</span></td>
-        </tr>
-      </tbody>
-    </table>
+    <!-- الصقي قضاياك هنا مستقبلاً -->
+
   </main>
 
-  <footer>&copy; 2026 Archive. All rights reserved.</𝓡𝓸𝓭𝓲𝓷𝓪𝓗𝓪𝓽𝓮𝓶>
+  <footer>&copy; 2026 Archive. All rights reserved.</footer>
 
 </body>
 </html>
