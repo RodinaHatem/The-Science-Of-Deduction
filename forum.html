@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forum | Archive</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: #111317;
+      background-image: radial-gradient(circle at 50% 0%, #1c2026 0%, #0d0f12 85%);
+      color: #d0d5dd;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-navbar {
+      display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 24px;
+      background-color: rgba(15, 17, 21, 0.95); padding: 18px 20px; border-bottom: 1px solid #262a33;
+      position: sticky; top: 0; z-index: 1000;
+    }
+    .nav-btn {
+      text-decoration: none; color: #98a2b3; font-size: 13px; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 8px 12px; border-bottom: 2px solid transparent; transition: 0.25s;
+    }
+    .nav-btn:hover { color: #ffffff; border-bottom: 2px solid #667085; }
+    .nav-btn.active { color: #ffffff; border-bottom: 2px solid #d0d5dd; }
+    .main-container { max-width: 820px; margin: 70px auto; padding: 0 24px; flex: 1; width: 100%; }
+    .page-header { border-left: 2px solid #475467; padding-left: 20px; margin-bottom: 45px; }
+    .page-header h1 { font-size: 28px; font-weight: normal; color: #f2f4f7; margin-bottom: 8px; }
+    .page-header p { font-size: 15px; color: #98a2b3; line-height: 1.6; }
+    .thread {
+      border-bottom: 1px solid #262a33; padding: 20px 0;
+    }
+    .thread h3 { font-size: 17px; font-weight: normal; color: #e4e7ec; margin-bottom: 8px; }
+    .thread p { font-size: 14px; color: #98a2b3; line-height: 1.6; margin-bottom: 10px; }
+    .thread-info { font-size: 12px; color: #667085; }
+    footer { text-align: center; padding: 24px; font-size: 12px; color: #667085; border-top: 1px solid #1d2026; }
+  </style>
+</head>
+<body>
+
+  <nav class="top-navbar">
+    <a href="index.html" class="nav-btn">Home</a>
+    <a href="researches.html" class="nav-btn">My Researches</a>
+    <a href="cases.html" class="nav-btn">Cases</a>
+    <a href="forum.html" class="nav-btn active">Forum</a>
+    <a href="hidden.html" class="nav-btn">Hidden Messages</a>
+    <a href="mailto:your-email@example.com" class="nav-btn">Contact Me</a>
+  </nav>
+
+  <main class="main-container">
+    <div class="page-header">
+      <h1>Discussion Board</h1>
+      <p>Public inquiries, peer observations, and open notes regarding published files.</p>
+    </div>
+
+    <div class="thread">
+      <h3>Regarding File #109-C: Timeline Verification</h3>
+      <p>Has anyone cross-referenced the meteorological logs from November 14th with the harbor entry timestamps?</p>
+      <div class="thread-info">Posted by Observer_04 &bull; 3 Replies</div>
+    </div>
+
+    <div class="thread">
+      <h3>Methodology Note on Document Restoration</h3>
+      <p>Updated guidelines for submitting high-resolution scans of degraded physical manuscripts for analysis.</p>
+      <div class="thread-info">Posted by Admin &bull; Pinned Notice</div>
+    </div>
+  </main>
+
+  <footer>&copy; 2026 Archive. All rights reserved.</footer>
+
+</body>
+</html>
