@@ -164,7 +164,7 @@
   <header class="site-header">
     <div class="site-title-bar">
       <a href="index.html">The Science of Deduction</a>
-      
+    </div>
 
     <nav class="top-navbar">
       <a href="index.html" class="nav-btn">Home</a>
@@ -172,14 +172,14 @@
       <a href="cases.html" class="nav-btn">Cases</a>
       <a href="forum.html" class="nav-btn">Forum</a>
       <a href="hidden.html" class="nav-btn active">Hidden Messages</a>
-      <a href="rodinahatem07@gmail.com" class="nav-btn">Contact Me</a>
+      <a href="mailto:rodinahatem07@gmail.com" class="nav-btn">Contact Me</a>
     </nav>
   </header>
 
   <main class="main-container">
     <div class="auth-box">
       <h1>Encrypted Correspondence</h1>
-      <p>A secret section,Enter the password,see the hidden message.</p>
+      <p>A secret section. Enter the password to see the hidden message.</p>
       <div class="input-group">
         <input type="password" id="passkey" placeholder="Enter decryption key...">
         <button onclick="verifyKey()">Verify</button>
@@ -191,13 +191,24 @@
   <footer>&copy; 2026. All rights reserved.</footer>
 
   <script>
-    function verifyKey() {
+    async function verifyKey() {
       const key = document.getElementById('passkey').value;
       const status = document.getElementById('status-msg');
       
-      if (key === "Westfield Park") {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(key);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+
+      if (hashHex === "7b4af3163ec3aefaa355273eda521b00a5e0005fbeb9e544cd2439f412ae165c") {
+        const cipherBytes = [28, 0, 10, 84, 7, 10, 6, 9, 20, 84, 53, 5, 92, 75, 3, 23, 18, 26, 21, 4, 12, 31, 23, 73, 63, 15, 82, 72, 103, 82, 73, 84, 65, 61, 13, 9, 68, 71, 49, 12, 23, 75, 62, 22, 83, 21, 70, 15, 10, 3, 16, 7];
+        let decrypted = "";
+        for (let i = 0; i < cipherBytes.length; i++) {
+          decrypted += String.fromCharCode(cipherBytes[i] ^ key.charCodeAt(i % key.length));
+        }
         status.style.color = "#8ab4f8";
-        status.textContent = "Key accepted. Transmission #07: 'The game is a foot'";
+        status.textContent = decrypted;
       } else {
         status.style.color = "#9fb0c7";
         status.textContent = "Access denied. Invalid decryption key.";
